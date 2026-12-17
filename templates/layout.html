@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{%- if has_page_title -%}{{ page_title }} | {% endif -%}OCaml Bench</title>
+    {%- for m in meta %}
+    <meta name="{{ m.name }}" content="{{ m.content }}" />
+    {%- endfor %}
+    <script>
+      try {
+        var scheme = localStorage.getItem("scheme");
+        if (scheme) document.documentElement.dataset.scheme = scheme;
+      } catch (e) {}
+    </script>
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="alternate" type="application/atom+xml" title="OCaml Bench" href="/atom.xml" />
+    <link rel="alternate" type="application/rss+xml" title="OCaml Bench" href="/rss.xml" />
+  </head>
+  <body>
+    <header>
+      <a class="site-title" href="https://github.com/ocaml-bench">
+        <img src="/images/avatar.jpg" alt="" width="32" height="32" />OCaml Bench
+      </a>
+      <nav>
+        <a href="/">Posts</a>
+        <button class="scheme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+        </button>
+      </nav>
+    </header>
+    <main>
+      {%- autoescape false -%}{{ yocaml_body }}{%- endautoescape -%}
+    </main>
+    <footer>
+      <span>Notes from benchmarking the OCaml compiler and runtime.</span>
+      <span>Feeds: <a href="/rss.xml">RSS</a> · <a href="/atom.xml">Atom</a></span>
+    </footer>
+    <script>
+      document.querySelector(".scheme-toggle").addEventListener("click", function () {
+        var root = document.documentElement;
+        var system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        var next = (root.dataset.scheme || system) === "dark" ? "light" : "dark";
+        try {
+          if (next === system) {
+            delete root.dataset.scheme;
+            localStorage.removeItem("scheme");
+          } else {
+            root.dataset.scheme = next;
+            localStorage.setItem("scheme", next);
+          }
+        } catch (e) {
+          root.dataset.scheme = next;
+        }
+      });
+    </script>
+  </body>
+</html>

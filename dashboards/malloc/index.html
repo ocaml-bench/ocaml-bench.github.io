@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="generator" content="Observable Framework v1.13.4">
+<title>OCaml Benchmark Dashboard</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="preload" as="style" href="./_observablehq/theme-air,near-midnight.b050d634.css">
+<link rel="preload" as="style" href="./_observablehq/stdlib/inputs.f7bf0e12.css">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="stylesheet" type="text/css" href="./_observablehq/theme-air,near-midnight.b050d634.css">
+<link rel="stylesheet" type="text/css" href="./_observablehq/stdlib/inputs.f7bf0e12.css">
+<link rel="modulepreload" href="./_observablehq/client.b64616f5.js">
+<link rel="modulepreload" href="./_observablehq/runtime.607a8173.js">
+<link rel="modulepreload" href="./_observablehq/stdlib.f30343ce.js">
+<link rel="modulepreload" href="./_import/components/bench.e95f4d59.js">
+<link rel="modulepreload" href="./_import/components/overview.c1a21fe2.js">
+<link rel="modulepreload" href="./_import/components/views.eaaf981b.js">
+<link rel="modulepreload" href="./_import/components/workload.d64cf694.js">
+<link rel="modulepreload" href="./_npm/htl@1.0.0/11521f02.js">
+<link rel="modulepreload" href="./_observablehq/stdlib/inputs.2f3bf1e0.js">
+<link rel="modulepreload" href="./_import/components/stats.2b90d2bd.js">
+<link rel="modulepreload" href="./_npm/@observablehq/plot@0.6.17/93ce672e.js">
+<link rel="modulepreload" href="./_npm/isoformat@0.2.1/604cb63b.js">
+<link rel="modulepreload" href="./_npm/d3@7.9.0/080cf928.js">
+<link rel="modulepreload" href="./_npm/interval-tree-1d@1.0.4/f53f17b2.js">
+<link rel="modulepreload" href="./_npm/d3-array@3.2.4/b8e751b6.js">
+<link rel="modulepreload" href="./_npm/d3-axis@3.0.0/c662ea05.js">
+<link rel="modulepreload" href="./_npm/d3-brush@3.0.0/d162d8c6.js">
+<link rel="modulepreload" href="./_npm/d3-chord@3.0.1/5cedd0be.js">
+<link rel="modulepreload" href="./_npm/d3-color@3.1.0/65d51007.js">
+<link rel="modulepreload" href="./_npm/d3-contour@4.0.2/c576a91a.js">
+<link rel="modulepreload" href="./_npm/d3-delaunay@6.0.4/8b43826d.js">
+<link rel="modulepreload" href="./_npm/d3-dispatch@3.0.1/3fb06f14.js">
+<link rel="modulepreload" href="./_npm/d3-drag@3.0.0/20b76948.js">
+<link rel="modulepreload" href="./_npm/d3-dsv@3.0.1/097745a2.js">
+<link rel="modulepreload" href="./_npm/d3-ease@3.0.1/8683b012.js">
+<link rel="modulepreload" href="./_npm/d3-fetch@3.0.1/5c319046.js">
+<link rel="modulepreload" href="./_npm/d3-force@3.0.0/33924f3e.js">
+<link rel="modulepreload" href="./_npm/d3-format@3.1.2/8d67a1ae.js">
+<link rel="modulepreload" href="./_npm/d3-geo@3.1.1/8037bd0b.js">
+<link rel="modulepreload" href="./_npm/d3-hierarchy@3.1.2/a9ba0229.js">
+<link rel="modulepreload" href="./_npm/d3-interpolate@3.0.1/e0a47f97.js">
+<link rel="modulepreload" href="./_npm/d3-path@3.1.0/f9e9e0ab.js">
+<link rel="modulepreload" href="./_npm/d3-polygon@3.0.1/2da8eb3b.js">
+<link rel="modulepreload" href="./_npm/d3-quadtree@3.0.1/09002e01.js">
+<link rel="modulepreload" href="./_npm/d3-random@3.0.1/5108797c.js">
+<link rel="modulepreload" href="./_npm/d3-scale@4.0.2/c9f2571b.js">
+<link rel="modulepreload" href="./_npm/d3-scale-chromatic@3.1.0/f3c78e0d.js">
+<link rel="modulepreload" href="./_npm/d3-selection@3.0.0/28717d05.js">
+<link rel="modulepreload" href="./_npm/d3-shape@3.2.0/7c6e2a50.js">
+<link rel="modulepreload" href="./_npm/d3-time@3.1.0/3d1d57c6.js">
+<link rel="modulepreload" href="./_npm/d3-time-format@4.1.0/643581a8.js">
+<link rel="modulepreload" href="./_npm/d3-timer@3.0.1/e99232db.js">
+<link rel="modulepreload" href="./_npm/d3-transition@3.0.1/bd07fd9a.js">
+<link rel="modulepreload" href="./_npm/d3-zoom@3.0.0/d09f7cc9.js">
+<link rel="modulepreload" href="./_npm/binary-search-bounds@2.0.5/5f640032.js">
+<link rel="modulepreload" href="./_npm/internmap@2.0.3/af036d7e.js">
+<link rel="modulepreload" href="./_npm/delaunator@5.1.0/7b06abe7.js">
+<link rel="modulepreload" href="./_npm/robust-predicates@3.0.3/b42f30a7.js">
+<script type="module">
+
+import {define} from "./_observablehq/client.b64616f5.js";
+import {registerFile} from "./_observablehq/stdlib.f30343ce.js";
+
+registerFile("./data/build.json", {"name":"./data/build.json","mimeType":"application/json","path":"./_file/data/build.c0d19c5d.json","lastModified":1796870678322,"size":63});
+registerFile("./data/experiment.json", {"name":"./data/experiment.json","mimeType":"application/json","path":"./_file/data/experiment.dd469ba9.json","lastModified":1796870678316,"size":2357});
+registerFile("./data/manifest.json", {"name":"./data/manifest.json","mimeType":"application/json","path":"./_file/data/manifest.3a739a46.json","lastModified":1796870678304,"size":490542});
+registerFile("./data/measurements.json", {"name":"./data/measurements.json","mimeType":"application/json","path":"./_file/data/measurements.ff0a4d86.json","lastModified":1796870678269,"size":17736667});
+
+define({id: "53c15702", inputs: ["FileAttachment"], outputs: ["measurements","build","manifest","experiment","B","O","V","W"], body: async (FileAttachment) => {
+const [B, O, V, W] = await Promise.all([import("./_import/components/bench.e95f4d59.js"), import("./_import/components/overview.c1a21fe2.js"), import("./_import/components/views.eaaf981b.js"), import("./_import/components/workload.d64cf694.js")]);
+const measurements = await FileAttachment("./data/measurements.json").json();
+const build = await FileAttachment("./data/build.json").json();
+const manifest = await FileAttachment("./data/manifest.json").json();
+const experiment = await FileAttachment("./data/experiment.json").json();
+
+return {measurements,build,manifest,experiment,B,O,V,W};
+}});
+
+define({id: "3b63f773", inputs: ["B","measurements","manifest","O","experiment"], outputs: ["cell","benches","configs","m","suites","suiteOf","whole","fl","notes"], body: (B,measurements,manifest,O,experiment) => {
+const cell = B.index(measurements);
+const benches = B.benchmarksOf(measurements);
+const configs = manifest.configs ?? [];
+const m = O.model(experiment, cell, benches);
+const suites = new Map((manifest.benchmarks ?? []).map((b) => [b.name, b.suite]));
+const suiteOf = (b) => suites.get(b) ?? "";
+const whole = B.wholeMetric(measurements);
+const fl = B.flagged(measurements, whole);
+const notes = (b, cfgs) => B.flagNotes(fl, b, cfgs);
+return {cell,benches,configs,m,suites,suiteOf,whole,fl,notes};
+}});
+
+define({id: "3f980fcb", inputs: ["display","O","experiment","manifest","benches","whole"], body: (display,O,experiment,manifest,benches,whole) => {
+display(O.header(experiment, manifest, benches, whole));
+}});
+
+define({id: "e79a422e", inputs: ["W","m","view","Inputs"], outputs: ["fromURL","vi"], body: (W,m,view,Inputs) => {
+const fromURL = W.readURL(m);
+const vi = view(Inputs.radio(m.map((_, i) => i), { format: (i) => m[i].title, value: fromURL.vi, label: "Compare by" }));
+return {fromURL,vi};
+}});
+
+define({id: "d7701ece", inputs: ["Mutable"], outputs: ["sel","setSel","pick"], body: (Mutable) => {
+const sel = Mutable(null);
+const setSel = (s) => (sel.value = s);
+const pick = (c) => setSel({ vi: c.vi, variant: c.variantLabel, group: c.groupKey });
+return {sel,setSel,pick};
+}});
+
+define({id: "dbc0a8ae", inputs: ["O","m","vi","setSel","fromURL"], body: (O,m,vi,setSel,fromURL) => {
+{
+  const d = O.defaultSelection(m, vi);
+  setSel(vi === fromURL.vi && fromURL.variant ? { vi, variant: fromURL.variant, group: fromURL.group ?? (m[vi].groups.length === 1 ? m[vi].groups[0].key : null) } : d);
+}
+}});
+
+define({id: "24066687", inputs: ["sel","W"], body: (sel,W) => {
+if (sel) W.writeURL(sel);
+}});
+
+define({id: "98d4397b", inputs: ["sel","vi","m","html","O","experiment","setSel","display","manifest","notes"], body: (sel,vi,m,html,O,experiment,setSel,display,manifest,notes) => {
+if (sel && sel.vi === vi) {
+  const v = m[vi];
+  const vs = html`<select>${v.variants.map((x) => html`<option selected=${x === sel.variant}>${x}</option>`)}</select>`;
+  const gs = O.settingPicker(experiment, v, sel.group, (g) => setSel({ ...sel, group: g }));
+  vs.onchange = () => setSel({ ...sel, variant: vs.value });
+  display(html`<div class="ov-controls"><span>Variant ${vs} <span class="ov-muted">vs ${v.baseLabel}</span></span>${gs}</div>`);
+  display(O.selectionCard(experiment, m, sel, manifest, notes));
+}
+}});
+
+define({id: "ecfb67d3", inputs: ["sel","vi","display","O","experiment","m","pick","width"], body: (sel,vi,display,O,experiment,m,pick,width) => {
+if (sel && sel.vi === vi) display(O.viewPanels(experiment, m, sel, pick, { width }));
+}});
+
+define({id: "1f0a9f5a", inputs: ["sel","vi","O","experiment","m","cell","benches","display","html"], outputs: ["best"], body: (sel,vi,O,experiment,m,cell,benches,display,html) => {
+const best = sel && sel.vi === vi ? O.bestSettings(experiment, m, sel, cell, benches) : "";
+if (best) display(html`<div style="margin-top:1rem;">${best}</div>`);
+return {best};
+}});
+
+define({id: "1a839165", inputs: ["sel","vi","display","O","experiment","m","suiteOf","width","notes","location","W","benches"], body: (sel,vi,display,O,experiment,m,suiteOf,width,notes,location,W,benches) => {
+if (sel && sel.vi === vi) display(O.workloads(experiment, m, sel, suiteOf, { width, notes,
+  open: ({ bench, group }) => (location.href = "./comparisons.html" + W.query(group != null ? { ...sel, group } : sel, bench ?? (benches.length === 1 ? benches[0] : null))) }));
+}});
+
+define({id: "cc345c69", inputs: ["manifest","build","html","configs","B"], outputs: ["mach","machineFields","groupBy","plural","buildsSummary","benchmarksBuilt","runMeta","kv","runCards"], body: (manifest,build,html,configs,B) => {
+const mach = manifest.machine ?? {};
+// Every machine field the contract carries, in a sensible order; only the ones
+// actually recorded for this run are shown (legacy runs may only have a host).
+const machineFields = [
+  ["Host", mach.hostname],
+  ["CPU", mach.cpu_model],
+  ["Cores", mach.cores],
+  ["Kernel", mach.kernel],
+  ["Governor", mach.governor],
+  ["isolcpus", mach.isolcpus],
+  ["Turbo", mach.turbo == null ? null : mach.turbo ? "on" : "off"],
+].filter(([, v]) => v != null && v !== "");
+// What the benchmark binaries were built from (manifest.builds): per source repo,
+// its commit(s) with a count of programs, and how many carried uncommitted
+// changes; builds outside git are identified only by a hash of their files.
+function groupBy(xs, key) {
+  const m = new Map();
+  for (const x of xs) {
+    const k = key(x);
+    if (!m.has(k)) m.set(k, []);
+    m.get(k).push(x);
+  }
+  return m;
+}
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+function buildsSummary(builds) {
+  const programs = (bs) => new Set(bs.map((b) => `${b.benchmark.suite}/${b.benchmark.name}`)).size;
+  const bySource = groupBy(builds, (b) => b.source ?? null);
+  return [...bySource].map(([source, bs]) => {
+    if (source == null) return `local (not in git): ${plural(programs(bs), "program")}, by content hash`;
+    const name = source.replace(/\.git$/, "").split("/").pop();
+    const commits = [...groupBy(bs, (b) => b.commit)];
+    const at = commits.length === 1
+      ? `@ ${commits[0][0].slice(0, 7)}`
+      : commits.map(([c, cb]) => `@ ${c.slice(0, 7)} (${programs(cb)})`).join(", ");
+    const dirty = programs(bs.filter((b) => b.dirty));
+    return `${name} ${at}` + (dirty ? ` ⚠ ${plural(dirty, "program")} built with uncommitted changes` : "");
+  }).join(" · ") || null;
+}
+const benchmarksBuilt = buildsSummary(manifest.builds ?? []);
+const runMeta = [
+  ["Run", manifest.run_id],
+  ["Created", manifest.created_at],
+  ["Produced by", manifest._produced_by],
+  ["Dashboard", `${build.commit}${build.dirty ? " (modified)" : ""} · contract ${build.schema_version}`],
+  ["Tools", Object.entries(manifest.tool_versions ?? {}).map(([t, v]) => `${t} ${v}`).join(" · ") || null],
+].filter(([, v]) => v != null && v !== "");
+const kv = (pairs) => html`<dl style="display:grid; grid-template-columns:auto 1fr; gap:.15rem 1rem; margin:.4rem 0 0;">
+  ${pairs.map(([k, v]) => html`<dt style="color:var(--theme-foreground-muted); white-space:nowrap;">${k}</dt><dd style="margin:0; word-break:break-word;">${v}</dd>`)}
+</dl>`;
+const runCards = html`<div class="grid grid-cols-2" style="gap:1rem;">
+  <div class="card"><h2 style="margin:0 0 .1rem;">Machine</h2>${kv(machineFields)}</div>
+  <div class="card"><h2 style="margin:0 0 .1rem;">Run</h2>${kv(runMeta)}
+    <dl style="display:grid; grid-template-columns:auto 1fr; gap:.15rem 1rem; margin:.15rem 0 0;">
+      <dt style="color:var(--theme-foreground-muted); white-space:nowrap;">Runtimes</dt>
+      <dd style="margin:0;">${[...new Set(configs.map((c) => B.runtimeId(c)))].join(" · ")}</dd>
+    </dl>
+    ${benchmarksBuilt ? html`<div style="margin:.15rem 0 0;"><div style="color:var(--theme-foreground-muted);">Benchmarks</div><div>${benchmarksBuilt}</div></div>` : ""}
+  </div>
+</div>`;
+return {mach,machineFields,groupBy,plural,buildsSummary,benchmarksBuilt,runMeta,kv,runCards};
+}});
+
+define({id: "8b5f7d87", inputs: ["display","runCards"], body: (display,runCards) => {
+display(runCards);
+}});
+
+</script>
+</head>
+<body>
+<input id="observablehq-sidebar-toggle" type="checkbox" title="Toggle sidebar">
+<label id="observablehq-sidebar-backdrop" for="observablehq-sidebar-toggle"></label>
+<nav id="observablehq-sidebar">
+  <ol>
+    <label id="observablehq-sidebar-close" for="observablehq-sidebar-toggle"></label>
+    <li class="observablehq-link observablehq-link-active"><a href="./">OCaml Benchmark Dashboard</a></li>
+  </ol>
+  <ol>
+    <li class="observablehq-link observablehq-link-active"><a href="./">Overview</a></li>
+    <li class="observablehq-link"><a href="./comparisons.html">Comparisons</a></li>
+    <li class="observablehq-link"><a href="./absolute.html">Absolute values</a></li>
+  </ol>
+</nav>
+<script>{const e=document.querySelector("#observablehq-sidebar"),o=document.querySelector("#observablehq-sidebar-toggle"),r=sessionStorage.getItem("observablehq-sidebar");r?o.checked=r==="true":o.indeterminate=!0;for(const t of document.querySelectorAll("#observablehq-sidebar summary")){const s=t.parentElement;switch(sessionStorage.getItem(`observablehq-sidebar:${t.textContent}`)){case"true":s.open=!0;break;case"false":s.classList.contains("observablehq-section-active")||(s.open=!1);break}}addEventListener("beforeunload",()=>sessionStorage.setItem("observablehq-sidebar-scrolly",`${e.scrollTop}`));const a=sessionStorage.getItem("observablehq-sidebar-scrolly");a!=null&&(e.style.cssText="overflow: hidden;",e.scrollTop=+a,e.style.cssText="");}</script>
+<div id="observablehq-center">
+<main id="observablehq-main" class="observablehq">
+<div class="observablehq observablehq--block"><!--:53c15702:--></div>
+<div class="observablehq observablehq--block"><!--:3b63f773:--></div>
+<link rel="stylesheet" href="./_file/ov.59139862.css">
+<div class="observablehq observablehq--block"><!--:3f980fcb:--></div>
+<h2 class="ov-h">Comparison</h2>
+<div class="observablehq observablehq--block"><!--:e79a422e:--></div>
+<div class="observablehq observablehq--block"><!--:d7701ece:--></div>
+<div class="observablehq observablehq--block"><!--:dbc0a8ae:--></div>
+<div class="observablehq observablehq--block"><!--:24066687:--></div>
+<div class="observablehq observablehq--block"><!--:98d4397b:--></div>
+<h2 class="ov-h">Overall effects</h2>
+<div class="observablehq observablehq--block"><!--:ecfb67d3:--></div>
+<div class="observablehq observablehq--block"><!--:1f0a9f5a:--></div>
+<div class="observablehq observablehq--block"><!--:1a839165:--></div>
+<details class="ov-method">
+<summary>Methodology</summary>
+<ul>
+<li><strong>Per benchmark:</strong> the ratio of medians over invocations, variant over baseline. The invocation range is min(variant)/max(baseline) to max(variant)/min(baseline): within-run variability, not a confidence interval. Non-positive values are invalid measurements and are excluded.</li>
+<li><strong>Classes:</strong> <em>better</em> or <em>worse</em> when the change is at least 3% and the invocation range excludes 1.0. Otherwise neutral: <em>small</em> (range excludes 1.0, under 3%), <em>variable</em> (at least 3%, range includes 1.0) or <em>within threshold</em>.</li>
+<li><strong>Across matched settings:</strong> a benchmark's change is the geometric mean over the settings it was measured in, each setting weighted equally; a red <strong>!</strong> marks a benchmark not measured in every setting. It is better or worse when that change is at least 3% and it is better (worse) in most settings; otherwise <em>mixed</em> (some settings clear), <em>variable</em> (none clear), <em>small</em> or <em>within threshold</em>.</li>
+<li><strong>Headline:</strong> the geometric mean over benchmarks, each weighted equally whatever its coverage. <em>Excluding top 3 contributors</em> recomputes it without the three largest changes.</li>
+<li><strong>Few benchmarks</strong> (under 5): counts are over settings rather than benchmarks.</li>
+<li><strong>Best observed settings:</strong> within the selected comparison, each side's fastest and lowest-RSS settings against its own default (the declared default of each dimension). For a comparison between sides (e.g. runtimes), <em>Direct comparison</em> is the variant against the baseline at the defaults and at each side's optimum. Shown when there are at least 3 settings.</li>
+<li><strong>Space × time:</strong> a change within ±3% on one axis counts as none, so the bands along the axes take the other metric's colour. The default axes stop at 2.5 times the 90th percentile; points beyond are drawn on the edge (▲).</li>
+</ul>
+</details>
+<details>
+<summary>Machine and run</summary>
+<div class="observablehq observablehq--block"><!--:cc345c69:--></div>
+<div class="observablehq observablehq--block"><!--:8b5f7d87:--></div>
+</details>
+</main>
+<footer id="observablehq-footer">
+<nav><a rel="next" href="./comparisons.html"><span>Comparisons</span></a></nav>
+<div>Built with <a href="https://observablehq.com/" target="_blank" rel="noopener noreferrer">Observable</a> on <a title="2026-12-10T02:44:36">Dec 10, 2026</a>.</div>
+</footer>
+</div>
+</body>
+</html>

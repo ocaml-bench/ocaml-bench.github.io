@@ -1,0 +1,91 @@
+{
+  "title": "Allocator sweep (v2)",
+  "question": "Which allocator should OCaml and OxCaml use by default?",
+  "metrics": [ "wall_time", "max_rss" ],
+  "dimensions": [
+    {
+      "name": "compiler",
+      "kind": "categorical",
+      "values": [ "ocaml", "oxcaml" ]
+    },
+    {
+      "name": "allocator",
+      "kind": "categorical",
+      "values": [
+        "glibc", "glibc_tuned", "jemalloc", "gperftools", "gtcmalloc",
+        "gtcmalloc_32k", "mimalloc"
+      ],
+      "default": "glibc"
+    }
+  ],
+  "configs": {
+    "cfg_19a920ed9b5dd66aaf3a5a96caaa05f7": {
+      "compiler": "ocaml",
+      "allocator": "glibc"
+    },
+    "cfg_236badd011dfed05f7f495725078b100": {
+      "compiler": "ocaml",
+      "allocator": "glibc_tuned"
+    },
+    "cfg_8f43d0b504eb055c661ccb8031e91e4f": {
+      "compiler": "ocaml",
+      "allocator": "gperftools"
+    },
+    "cfg_6ad606bc8c12ac8771ac1beccba4a302": {
+      "compiler": "ocaml",
+      "allocator": "gtcmalloc"
+    },
+    "cfg_1ca818d140b7155f08831dcf64b1e18c": {
+      "compiler": "ocaml",
+      "allocator": "gtcmalloc_32k"
+    },
+    "cfg_788beed5b93498bcf179cf026f470b5e": {
+      "compiler": "ocaml",
+      "allocator": "jemalloc"
+    },
+    "cfg_8aaf7cb3b0bb1bb0235b59f0c8dfa371": {
+      "compiler": "ocaml",
+      "allocator": "mimalloc"
+    },
+    "cfg_ad9139c5b7f9ee1c4238c142efa97c20": {
+      "compiler": "oxcaml",
+      "allocator": "glibc"
+    },
+    "cfg_93f4623201bdf72187ed845341b62d49": {
+      "compiler": "oxcaml",
+      "allocator": "glibc_tuned"
+    },
+    "cfg_b12c5d842213deb8bf0654007dc569a8": {
+      "compiler": "oxcaml",
+      "allocator": "gperftools"
+    },
+    "cfg_76514cf6ae95f98f9b828e060c530be0": {
+      "compiler": "oxcaml",
+      "allocator": "gtcmalloc"
+    },
+    "cfg_4572f7e643e749a1e2c83f193a3f0bde": {
+      "compiler": "oxcaml",
+      "allocator": "gtcmalloc_32k"
+    },
+    "cfg_9055e6e5d784b1ef3a72b435f947df2f": {
+      "compiler": "oxcaml",
+      "allocator": "jemalloc"
+    },
+    "cfg_8e989c7570f961af85d8c30f3eb886a8": {
+      "compiler": "oxcaml",
+      "allocator": "mimalloc"
+    }
+  },
+  "compare": [
+    {
+      "over": [ "allocator" ],
+      "baseline": { "allocator": "glibc" },
+      "title": "Allocator comparison"
+    },
+    {
+      "over": [ "compiler" ],
+      "baseline": { "compiler": "ocaml" },
+      "title": "Compiler comparison"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{%- autoescape false -%}{{ yocaml_body }}{%- endautoescape -%}
+<ul class="posts">
+  {%- for article in articles %}
+  <li>
+    <time datetime="{{ article.date.repr.date }}">{{ article.date.repr.date }}</time>
+    <a href="{{ article.url }}">{{ article.title }}</a>
+    {%- if article.has_synopsis %}
+    <p>{{ article.synopsis }}</p>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>

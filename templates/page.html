@@ -1,0 +1,4 @@
+<article>
+  {%- if has_page_title %}<h1>{{ page_title }}</h1>{% endif -%}
+  {%- autoescape false -%}{{ yocaml_body }}{%- endautoescape -%}
+</article>

@@ -1,0 +1,13 @@
+opam-version: "2.0"
+synopsis: "Generator for ocaml-bench.github.io"
+depends: [
+  "ocaml" {>= "5.1"}
+  "dune" {>= "3.0"}
+  "yocaml" {>= "3.0.0"}
+  "yocaml_unix"
+  "yocaml_yaml"
+  "yocaml_cmarkit"
+  "yocaml_jingoo"
+  "yocaml_syndication"
+]
+build: ["dune" "build" "-p" name "-j" jobs]

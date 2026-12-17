@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="generator" content="Observable Framework v1.13.4">
+<title>Absolute values | OCaml Benchmark Dashboard</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="preload" as="style" href="./_observablehq/theme-air,near-midnight.b050d634.css">
+<link rel="preload" as="style" href="./_observablehq/stdlib/inputs.f7bf0e12.css">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="stylesheet" type="text/css" href="./_observablehq/theme-air,near-midnight.b050d634.css">
+<link rel="stylesheet" type="text/css" href="./_observablehq/stdlib/inputs.f7bf0e12.css">
+<link rel="modulepreload" href="./_observablehq/client.b64616f5.js">
+<link rel="modulepreload" href="./_observablehq/runtime.607a8173.js">
+<link rel="modulepreload" href="./_observablehq/stdlib.f30343ce.js">
+<link rel="modulepreload" href="./_import/components/bench.e95f4d59.js">
+<link rel="modulepreload" href="./_import/components/overview.c1a21fe2.js">
+<link rel="modulepreload" href="./_import/components/workload.d64cf694.js">
+<link rel="modulepreload" href="./_import/components/absolute.27dbeb51.js">
+<link rel="modulepreload" href="./_import/components/views.eaaf981b.js">
+<link rel="modulepreload" href="./_npm/htl@1.0.0/11521f02.js">
+<link rel="modulepreload" href="./_import/components/stats.2b90d2bd.js">
+<link rel="modulepreload" href="./_npm/@observablehq/plot@0.6.17/93ce672e.js">
+<link rel="modulepreload" href="./_observablehq/stdlib/inputs.2f3bf1e0.js">
+<link rel="modulepreload" href="./_observablehq/stdlib/zip.cf142ef1.js">
+<link rel="modulepreload" href="./_npm/isoformat@0.2.1/604cb63b.js">
+<link rel="modulepreload" href="./_npm/jszip@3.10.2/1a2e9f10.js">
+<link rel="modulepreload" href="./_npm/d3@7.9.0/080cf928.js">
+<link rel="modulepreload" href="./_npm/interval-tree-1d@1.0.4/f53f17b2.js">
+<link rel="modulepreload" href="./_npm/d3-array@3.2.4/b8e751b6.js">
+<link rel="modulepreload" href="./_npm/d3-axis@3.0.0/c662ea05.js">
+<link rel="modulepreload" href="./_npm/d3-brush@3.0.0/d162d8c6.js">
+<link rel="modulepreload" href="./_npm/d3-chord@3.0.1/5cedd0be.js">
+<link rel="modulepreload" href="./_npm/d3-color@3.1.0/65d51007.js">
+<link rel="modulepreload" href="./_npm/d3-contour@4.0.2/c576a91a.js">
+<link rel="modulepreload" href="./_npm/d3-delaunay@6.0.4/8b43826d.js">
+<link rel="modulepreload" href="./_npm/d3-dispatch@3.0.1/3fb06f14.js">
+<link rel="modulepreload" href="./_npm/d3-drag@3.0.0/20b76948.js">
+<link rel="modulepreload" href="./_npm/d3-dsv@3.0.1/097745a2.js">
+<link rel="modulepreload" href="./_npm/d3-ease@3.0.1/8683b012.js">
+<link rel="modulepreload" href="./_npm/d3-fetch@3.0.1/5c319046.js">
+<link rel="modulepreload" href="./_npm/d3-force@3.0.0/33924f3e.js">
+<link rel="modulepreload" href="./_npm/d3-format@3.1.2/8d67a1ae.js">
+<link rel="modulepreload" href="./_npm/d3-geo@3.1.1/8037bd0b.js">
+<link rel="modulepreload" href="./_npm/d3-hierarchy@3.1.2/a9ba0229.js">
+<link rel="modulepreload" href="./_npm/d3-interpolate@3.0.1/e0a47f97.js">
+<link rel="modulepreload" href="./_npm/d3-path@3.1.0/f9e9e0ab.js">
+<link rel="modulepreload" href="./_npm/d3-polygon@3.0.1/2da8eb3b.js">
+<link rel="modulepreload" href="./_npm/d3-quadtree@3.0.1/09002e01.js">
+<link rel="modulepreload" href="./_npm/d3-random@3.0.1/5108797c.js">
+<link rel="modulepreload" href="./_npm/d3-scale@4.0.2/c9f2571b.js">
+<link rel="modulepreload" href="./_npm/d3-scale-chromatic@3.1.0/f3c78e0d.js">
+<link rel="modulepreload" href="./_npm/d3-selection@3.0.0/28717d05.js">
+<link rel="modulepreload" href="./_npm/d3-shape@3.2.0/7c6e2a50.js">
+<link rel="modulepreload" href="./_npm/d3-time@3.1.0/3d1d57c6.js">
+<link rel="modulepreload" href="./_npm/d3-time-format@4.1.0/643581a8.js">
+<link rel="modulepreload" href="./_npm/d3-timer@3.0.1/e99232db.js">
+<link rel="modulepreload" href="./_npm/d3-transition@3.0.1/bd07fd9a.js">
+<link rel="modulepreload" href="./_npm/d3-zoom@3.0.0/d09f7cc9.js">
+<link rel="modulepreload" href="./_npm/binary-search-bounds@2.0.5/5f640032.js">
+<link rel="modulepreload" href="./_npm/internmap@2.0.3/af036d7e.js">
+<link rel="modulepreload" href="./_npm/delaunator@5.1.0/7b06abe7.js">
+<link rel="modulepreload" href="./_npm/robust-predicates@3.0.3/b42f30a7.js">
+<script type="module">
+
+import {define} from "./_observablehq/client.b64616f5.js";
+import {registerFile} from "./_observablehq/stdlib.f30343ce.js";
+
+registerFile("./data/build.json", {"name":"./data/build.json","mimeType":"application/json","path":"./_file/data/build.c0d19c5d.json","lastModified":1796870678322,"size":63});
+registerFile("./data/experiment.json", {"name":"./data/experiment.json","mimeType":"application/json","path":"./_file/data/experiment.dd469ba9.json","lastModified":1796870678316,"size":2357});
+registerFile("./data/manifest.json", {"name":"./data/manifest.json","mimeType":"application/json","path":"./_file/data/manifest.3a739a46.json","lastModified":1796870678304,"size":490542});
+registerFile("./data/measurements.json", {"name":"./data/measurements.json","mimeType":"application/json","path":"./_file/data/measurements.ff0a4d86.json","lastModified":1796870678269,"size":17736667});
+registerFile("./data/run.zip", {"name":"./data/run.zip","mimeType":"application/zip","path":"./_file/data/run.520e9288.zip","lastModified":1796870678393,"size":656365});
+
+define({id: "00dd0318", inputs: ["FileAttachment"], outputs: ["measurements","manifest","experiment","build","runZip","B","O","W","A","viewGroups"], body: async (FileAttachment) => {
+const [B, O, W, A, {viewGroups}] = await Promise.all([import("./_import/components/bench.e95f4d59.js"), import("./_import/components/overview.c1a21fe2.js"), import("./_import/components/workload.d64cf694.js"), import("./_import/components/absolute.27dbeb51.js"), import("./_import/components/views.eaaf981b.js")]);
+const measurements = await FileAttachment("./data/measurements.json").json();
+const manifest = await FileAttachment("./data/manifest.json").json();
+const experiment = await FileAttachment("./data/experiment.json").json();
+const build = await FileAttachment("./data/build.json").json();
+const runZip = FileAttachment("./data/run.zip");
+
+return {measurements,manifest,experiment,build,runZip,B,O,W,A,viewGroups};
+}});
+
+define({id: "7699e91e", inputs: ["W","measurements","B","manifest","A","experiment"], outputs: ["inv","benches","suites","suiteOf","metrics","whole","choices","dimLabel"], body: (W,measurements,B,manifest,A,experiment) => {
+const inv = W.invocations(measurements);
+const benches = B.benchmarksOf(measurements);
+const suites = new Map((manifest.benchmarks ?? []).map((b) => [b.name, b.suite]));
+const suiteOf = (b) => suites.get(b) ?? "";
+const metrics = B.shownMetrics(measurements);
+const whole = B.wholeMetric(measurements);
+const choices = A.columnChoices(experiment);
+const dimLabel = (n) => { const d = experiment.dimensions.find((x) => x.name === n); return d?.label ?? n; };
+return {inv,benches,suites,suiteOf,metrics,whole,choices,dimLabel};
+}});
+
+define({id: "980f78cc", mode: "inline", inputs: ["experiment","manifest","display"], body: async (experiment,manifest,display) => {
+display(await(
+experiment.title ?? manifest.run_id
+))
+}});
+
+define({id: "c967911e", inputs: ["whole","display","html","O"], body: (whole,display,html,O) => {
+if (whole.size) display(html`<div>${O.wholeNote(whole)}</div>`);
+}});
+
+define({id: "735304cf", inputs: ["URLSearchParams","location","metrics","experiment","choices","A","viewGroups","html","W","dimLabel","benches","suiteOf","inv","history","display"], outputs: ["p","state","fixPins","comparisonsLink","rows","cols","box","controls","search","count","drawControls","draw"], body: (URLSearchParams,location,metrics,experiment,choices,A,viewGroups,html,W,dimLabel,benches,suiteOf,inv,history,display) => {
+// State, kept in the URL: metric, columns, pinned dimensions, filter, sort.
+const p = new URLSearchParams(location.search);
+const state = {
+  metric: metrics.includes(p.get("metric")) ? p.get("metric") : (experiment.metrics ?? []).find((k) => metrics.includes(k)) ?? metrics[0],
+  cols: choices.includes(p.get("cols")) ? p.get("cols") : A.defaultColumns(experiment),
+  pins: (() => { try { return JSON.parse(p.get("pin") ?? "{}"); } catch { return {}; } })(),
+  q: p.get("q") ?? "",
+  sort: { col: 0, dir: -1 },
+};
+const fixPins = () => {
+  const out = {};
+  for (const { d, vs, def } of A.pinChoices(experiment, state.cols))
+    out[d.name] = vs.some((v) => JSON.stringify(v ?? null) === JSON.stringify(state.pins[d.name] ?? null)) && d.name in state.pins ? state.pins[d.name] : def;
+  state.pins = out;
+};
+fixPins();
+
+// The Comparisons page for a benchmark, at a configuration when one is given.
+function comparisonsLink(bench, cfg) {
+  const q = new URLSearchParams({ bench, metric: state.metric });
+  const order = [...experiment.compare.keys()].sort((a, b) => (experiment.compare[b].over.includes(state.cols) ? 1 : 0) - (experiment.compare[a].over.includes(state.cols) ? 1 : 0));
+  q.set("view", order[0] ?? 0);
+  if (cfg)
+    for (const vi of order) {
+      const g = viewGroups(experiment, experiment.compare[vi]).find((g) => g.baseline === cfg || g.variants.some((x) => x.id === cfg));
+      if (!g || !g.variants.length) continue;
+      q.set("view", vi);
+      q.set("variant", (g.variants.find((x) => x.id === cfg) ?? g.variants[0]).label);
+      q.set("setting", g.key);
+      break;
+    }
+  return "./comparisons.html?" + q;
+}
+
+let rows = [], cols = [];
+const box = html`<div></div>`;
+const controls = html`<div class="ov-controls" style="margin-top:0; flex-wrap:wrap;"></div>`;
+const search = html`<input type="search" placeholder="filter benchmarks" style="width:14rem;" value=${state.q}>`;
+const count = html`<span class="ov-muted"></span>`;
+search.oninput = () => { state.q = search.value; draw(); };
+
+function drawControls() {
+  const ms = html`<select>${W.GROUPS.map(([g, ks]) => html`<optgroup label=${g}>${ks.filter((k) => metrics.includes(k)).map((k) => html`<option value=${k} selected=${k === state.metric}>${W.label(k)}</option>`)}</optgroup>`)}</select>`;
+  ms.onchange = () => { state.metric = ms.value; draw(); };
+  const cs = html`<select>${choices.map((c) => html`<option value=${c} selected=${c === state.cols}>${c === A.ALL ? "all configurations" : dimLabel(c)}</option>`)}</select>`;
+  cs.onchange = () => { state.cols = cs.value; fixPins(); drawControls(); draw(); };
+  const pins = A.pinChoices(experiment, state.cols).map(({ d, vs }) => {
+    const s = html`<select>${vs.map((v, i) => html`<option value=${i} selected=${JSON.stringify(v ?? null) === JSON.stringify(state.pins[d.name] ?? null)}>${v === undefined ? "n/a" : d.kind === "boolean" ? (v ? "on" : "off") : String(v)}</option>`)}</select>`;
+    s.onchange = () => { state.pins = { ...state.pins, [d.name]: vs[+s.value] }; draw(); };
+    return html`<label>${d.label ?? d.name} ${s}</label>`;
+  });
+  controls.replaceChildren(html`<label>Metric ${ms}</label>`, html`<label>Columns ${cs}</label>`, ...pins, html`<span>${search} ${count}</span>`);
+}
+
+function draw() {
+  cols = A.columns(experiment, state.cols, state.pins);
+  const q = state.q.toLowerCase();
+  const all = benches
+    .map((b) => ({ benchmark: b, suite: suiteOf(b), cells: cols.map((c) => A.cell(inv, b, c.cfg, state.metric)) }))
+    .filter((r) => r.cells.some((c) => c.status !== "not_measured"));
+  rows = all.filter((r) => !q || r.benchmark.toLowerCase().includes(q) || r.suite.toLowerCase().includes(q));
+  count.textContent = rows.length === all.length ? `${all.length} benchmark${all.length === 1 ? "" : "s"}` : `${rows.length} of ${all.length} benchmarks`;
+  if (state.sort.col !== "bench" && state.sort.col >= cols.length) state.sort = { col: 0, dir: -1 };
+  const shown = A.sortRows(rows, state.sort);
+  box.replaceChildren(A.table(shown, cols, state.metric, {
+    sort: state.sort,
+    onSort: (col) => { state.sort = { col, dir: state.sort.col === col ? -state.sort.dir : col === "bench" ? 1 : -1 }; draw(); },
+    onBench: (b) => (location.href = comparisonsLink(b)),
+    onCell: (b, cfg) => (location.href = comparisonsLink(b, cfg)),
+  }));
+  const u = new URLSearchParams({ metric: state.metric, cols: state.cols });
+  if (Object.keys(state.pins).length) u.set("pin", JSON.stringify(state.pins));
+  if (state.q) u.set("q", state.q);
+  history.replaceState(null, "", "?" + u + location.hash);
+}
+
+drawControls();
+draw();
+display(html`<div class="card ov-card">${controls}${box}
+  <div class="ov-foot">Median of valid invocations; hover a cell for the invocation range. <span class="ab-bang">!</span> invocations excluded, – not measured. Click a benchmark to open it in Comparisons.</div>
+</div>`);
+return {p,state,fixPins,comparisonsLink,rows,cols,box,controls,search,count,drawControls,draw};
+}});
+
+define({id: "9a57601d", inputs: ["html","A","experiment","rows","state","cols","manifest","display","runZip","build"], outputs: ["csvLink"], body: async (html,A,experiment,rows,state,cols,manifest,display,runZip,build) => {
+const csvLink = html`<a class="ab-dl" href="#">CSV</a>`;
+csvLink.onclick = (e) => {
+  e.preventDefault();
+  const blob = new Blob([A.csv(experiment, A.sortRows(rows, state.sort), cols, state.metric)], { type: "text/csv" });
+  const a = html`<a href=${URL.createObjectURL(blob)} download=${`${manifest.run_id}-${state.metric}.csv`}></a>`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+display(html`<div class="card ov-card">
+  <table class="ab-data">
+    <tr><td><b>Run data</b></td><td>Contract artifacts and <code>experiment.yml</code>, unchanged, including invalid measurements.</td><td><a class="ab-dl" href=${await runZip.url()} download=${`${manifest.run_id}.zip`}>ZIP</a></td></tr>
+    <tr><td><b>Current table</b></td><td>The medians above, with configuration dimensions and invocation counts.</td><td>${csvLink}</td></tr>
+  </table>
+  <div class="ov-foot">Dashboard ${build.commit}${build.dirty ? " (modified)" : ""} · contract ${build.schema_version}</div>
+</div>`);
+return {csvLink};
+}});
+
+</script>
+</head>
+<body>
+<input id="observablehq-sidebar-toggle" type="checkbox" title="Toggle sidebar">
+<label id="observablehq-sidebar-backdrop" for="observablehq-sidebar-toggle"></label>
+<nav id="observablehq-sidebar">
+  <ol>
+    <label id="observablehq-sidebar-close" for="observablehq-sidebar-toggle"></label>
+    <li class="observablehq-link"><a href="./">OCaml Benchmark Dashboard</a></li>
+  </ol>
+  <ol>
+    <li class="observablehq-link"><a href="./">Overview</a></li>
+    <li class="observablehq-link"><a href="./comparisons.html">Comparisons</a></li>
+    <li class="observablehq-link observablehq-link-active"><a href="./absolute.html">Absolute values</a></li>
+  </ol>
+</nav>
+<script>{const e=document.querySelector("#observablehq-sidebar"),o=document.querySelector("#observablehq-sidebar-toggle"),r=sessionStorage.getItem("observablehq-sidebar");r?o.checked=r==="true":o.indeterminate=!0;for(const t of document.querySelectorAll("#observablehq-sidebar summary")){const s=t.parentElement;switch(sessionStorage.getItem(`observablehq-sidebar:${t.textContent}`)){case"true":s.open=!0;break;case"false":s.classList.contains("observablehq-section-active")||(s.open=!1);break}}addEventListener("beforeunload",()=>sessionStorage.setItem("observablehq-sidebar-scrolly",`${e.scrollTop}`));const a=sessionStorage.getItem("observablehq-sidebar-scrolly");a!=null&&(e.style.cssText="overflow: hidden;",e.scrollTop=+a,e.style.cssText="");}</script>
+<div id="observablehq-center">
+<main id="observablehq-main" class="observablehq">
+<div class="observablehq observablehq--block"><!--:00dd0318:--></div>
+<div class="observablehq observablehq--block"><!--:7699e91e:--></div>
+<link rel="stylesheet" href="./_file/ov.59139862.css">
+<h1 id="absolute-values" tabindex="-1"><a class="observablehq-header-anchor" href="#absolute-values">Absolute values</a></h1>
+<div class="ov-question"><observablehq-loading></observablehq-loading><!--:980f78cc:--></div>
+<div class="observablehq observablehq--block"><!--:c967911e:--></div>
+<div class="observablehq observablehq--block"><!--:735304cf:--></div>
+<h2 class="ov-h">Data</h2>
+<div class="observablehq observablehq--block"><!--:9a57601d:--></div>
+</main>
+<footer id="observablehq-footer">
+<nav><a rel="prev" href="./comparisons.html"><span>Comparisons</span></a></nav>
+<div>Built with <a href="https://observablehq.com/" target="_blank" rel="noopener noreferrer">Observable</a> on <a title="2026-12-10T02:44:36">Dec 10, 2026</a>.</div>
+</footer>
+</div>
+</body>
+</html>
